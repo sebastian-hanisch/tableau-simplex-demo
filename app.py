@@ -1,8 +1,8 @@
 """Tableau-Simplex – von Ecke zu Ecke, Pivot für Pivot - interaktive Konzept-Demo
 Sebastian Hanisch - Operations Research und Machine Learning
 
-Erstes Stück (Wurzel) der Lineare-Programmierung-Reihe der "Konzepte"-Reihe: ein Distributionszentrum plant seine Auslastung als Lineares Programm. Der Simplex-Algorithmus läuft mit einem dichten Tableau von Ecke zu Ecke der
-Zulässigkeitsmenge: Geometrie bei zwei Diensten, das Tableau Pivot für Pivot, der Zwei-Phasen-Start und der Aufwand.
+Erstes Stück (Wurzel) der Lineare-Programmierung-Reihe der "Konzepte"-Reihe: ein Distributionszentrum plant seine Auslastung als Lineares Programm. Der Simplex-Algorithmus läuft mit einem dichten Tableau von Ecke zu Ecke des
+zulässigen Bereichs: Geometrie bei zwei Diensten, das Tableau Pivot für Pivot, die Zwei-Phasen-Methode und der Aufwand.
 
 Lauffähig mit: streamlit run app.py
 """
@@ -62,7 +62,7 @@ st.title("📐 Tableau-Simplex – von Ecke zu Ecke")
 st.markdown(
     """
 **Erstes Stück der Lineare-Programmierung-Reihe.** Ein Distributionszentrum plant seine Auslastung: welche Dienste (Express-Pakete, Palettenversand, ...) in welcher Menge, damit der Deckungsbeitrag maximal wird und keine knappe
-Ressource (Rampenzeit, Kommissionierstunden, Lagerfläche) überschritten wird. Das ist ein **Lineares Programm**. Der **Simplex-Algorithmus** löst es, indem er von Ecke zu Ecke der Zulässigkeitsmenge läuft: jede Ecke ist eine
+Ressource (Rampenzeit, Kommissionierstunden, Lagerfläche) überschritten wird. Das ist ein **Lineares Programm**. Der **Simplex-Algorithmus** löst es, indem er von Ecke zu Ecke des zulässigen Bereichs läuft: jede Ecke ist eine
 *Basis*, jeder **Pivot** tauscht eine Variable in ihr aus und verbessert (oder hält) den Zielwert. Vier Fragen, alle gemessen: **(1) Geometrie** - wo läuft er entlang? **(2) Tableau** - was passiert bei einem Pivot? **(3) Zwei Phasen** - was, wenn der
 Ursprung nicht zulässig ist? **(4) Aufwand** - wie viele Pivots braucht er, und was kostet jeder?
 """
@@ -122,7 +122,7 @@ with st.sidebar:
     if random_kind:
         m = st.slider("Ressourcen m", *bounds("m_slider"), value=int(ss["m_slider"]), key="m_widget", on_change=store_from_widget, args=("m_slider",), help="Zahl der Bedingungen (knappe Ressourcen).")
         n = st.slider("Dienste n", *bounds("n_slider"), value=int(ss["n_slider"]), key="n_widget", on_change=store_from_widget, args=("n_slider",),
-                      help="Zahl der Entscheidungsvariablen. Bei n = 2 gibt es die Zeichnung der Zulässigkeitsmenge.")
+                      help="Zahl der Entscheidungsvariablen. Bei n = 2 gibt es die Zeichnung des zulässigen Bereichs.")
         density = st.select_slider("Dichte der Matrix", options=list(C.DENSITY_OPTIONS), value=float(ss["density_select"]), key="density_widget", on_change=store_from_widget, args=("density_select",),
                                    help="Anteil der Dienste, die eine Ressource verbrauchen.")
         seed = st.number_input("Zufalls-Seed der Instanz", *bounds("seed_input"), value=int(ss["seed_input"]), key="seed_widget", step=1, on_change=store_from_widget, args=("seed_input",))
@@ -172,7 +172,7 @@ if step == 1:
         st.caption("Grüne Fläche = zulässig, weiße Kreise = Ecken, orange = Simplex-Pfad in zulässigen Ecken, grau gepunktet = Phase 1 (durch unzulässige Basislösungen), rot gepunktet = Höhenlinie des Zielwerts durch die aktuelle Basislösung. "
                    "Jede Basis ist eine Ecke, jeder Pivot läuft eine Kante entlang.")
     else:
-        st.info(f"Die Zeichnung der Zulässigkeitsmenge braucht genau zwei Dienste (hier {inst.n}); für höhere Dimensionen zeigt der Schritt die Basislösung nach jedem Pivot. Stellen Sie n = 2 ein, um die Ecken zu sehen.")
+        st.info(f"Die Zeichnung des zulässigen Bereichs braucht genau zwei Dienste (hier {inst.n}); für höhere Dimensionen zeigt der Schritt die Basislösung nach jedem Pivot. Stellen Sie n = 2 ein, um die Ecken zu sehen.")
         st.plotly_chart(build_basis_bars(inst, res, k), width="stretch", key=f"s1_bars_{k}")
 elif step == 2:
     snaps = res.snapshots
@@ -336,7 +336,7 @@ entspricht dann einer **Ecke** des Polyeders $\{x \ge 0 : A x \le b\}$.
 **Literatur.** Dantzig, G. B. (1951). *Maximization of a linear function of variables subject to linear inequalities.* In T. C. Koopmans (Hrsg.), Activity Analysis of Production and Allocation, 339-347. Wiley. Klee, V., & Minty, G. J. (1972). *How good is the simplex algorithm?*
 In O. Shisha (Hrsg.), Inequalities III, 159-175. Academic Press (Ausblick: exponentieller schlimmster Fall, Folgestück).
 
-Implementiert in `tsx_algorithm.py` (Standardform, Zwei-Phasen-Simplex, Prüfgrößen), `tsx_scenario.py` (Instanzen), `tsx_evaluation.py` (Kennzahlen, Sweeps, Pivotkurve).
+Implementiert in `tsx_algorithm.py` (Standardform, Zwei-Phasen-Methode, Prüfgrößen), `tsx_scenario.py` (Instanzen), `tsx_evaluation.py` (Kennzahlen, Sweeps, Pivotkurve).
         """
     )
 

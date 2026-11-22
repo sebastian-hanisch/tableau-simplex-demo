@@ -1,7 +1,7 @@
-"""Tableau-Simplex mit Zwei-Phasen-Start (nur numpy). Maximiert c·x unter A x (<=|>=|=) b, x >= 0.
+"""Tableau-Simplex mit Zwei-Phasen-Methode (nur numpy). Maximiert c·x unter A x (<=|>=|=) b, x >= 0.
 
 Das Tableau ist dicht: m Zeilen der Bedingungen plus eine Zielzeile mit den reduzierten Kosten r_j = z_j - c_j (Optimum, wenn alle r_j >= 0). Ein Pivot tauscht eine Variable in der Basis
-(eintretende Spalte: kleinstes r_j nach Dantzig, austretende Zeile: kleinster Quotient rhs/Spaltenwert). Jede Basis entspricht einer Ecke der Zulässigkeitsmenge, jeder Pivot einer Kante.
+(eintretende Spalte: kleinstes r_j nach Dantzig, austretende Zeile: kleinster Quotient rhs/Spaltenwert). Jede Basis entspricht einer Ecke des zulässigen Bereichs, jeder Pivot einer Kante.
 Aufwand wird in Gleitkomma-Operationen des dichten Modells gezählt (ein Pivot: (Spalten + 1) Divisionen plus je Zeile mit Zielzeile 2 · (Spalten + 1) Multiplikationen/Additionen).
 """
 

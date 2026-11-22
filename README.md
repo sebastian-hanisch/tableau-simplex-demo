@@ -2,12 +2,12 @@
 
 **[→ Demo live ausprobieren](https://sebastianhanisch-tableau-simplex-demo.streamlit.app/)**
 
-Erstes Stück (Wurzel) der **Lineare-Programmierung-Reihe** der "Konzepte"-Reihe für die Website "Sebastian Hanisch – Operations Research und Machine Learning". Ein Distributionszentrum plant seine Auslastung: welche Dienste (Express-Pakete, Palettenversand, ...) in welcher Menge, damit der Deckungsbeitrag maximal wird und keine knappe Ressource (Rampenzeit, Kommissionierstunden, Lagerfläche) überschritten wird. Das ist ein **Lineares Programm**. Der **Simplex-Algorithmus** löst es mit einem dichten **Tableau**, indem er von Ecke zu Ecke der Zulässigkeitsmenge läuft: jede Ecke ist eine Basis, jeder **Pivot** tauscht eine Variable in ihr aus. Die Demo stellt vier Fragen, alle gemessen: **(1) Geometrie** – wo läuft der Simplex entlang (bei zwei Diensten gezeichnet)? **(2) Tableau** – was passiert bei einem Pivot? **(3) Zwei Phasen** – was, wenn der Ursprung nicht zulässig ist? **(4) Aufwand** – wie viele Pivots braucht er, und was kostet jeder?
+Erstes Stück (Wurzel) der **Lineare-Programmierung-Reihe** der "Konzepte"-Reihe für die Website "Sebastian Hanisch – Operations Research und Machine Learning". Ein Distributionszentrum plant seine Auslastung: welche Dienste (Express-Pakete, Palettenversand, ...) in welcher Menge, damit der Deckungsbeitrag maximal wird und keine knappe Ressource (Rampenzeit, Kommissionierstunden, Lagerfläche) überschritten wird. Das ist ein **Lineares Programm**. Der **Simplex-Algorithmus** löst es mit einem dichten **Tableau**, indem er von Ecke zu Ecke des zulässigen Bereichs läuft: jede Ecke ist eine Basis, jeder **Pivot** tauscht eine Variable in ihr aus. Die Demo stellt vier Fragen, alle gemessen: **(1) Geometrie** – wo läuft der Simplex entlang (bei zwei Diensten gezeichnet)? **(2) Tableau** – was passiert bei einem Pivot? **(3) Zwei Phasen** – was, wenn der Ursprung nicht zulässig ist? **(4) Aufwand** – wie viele Pivots braucht er, und was kostet jeder?
 
 **Einordnung in die Reihe:** die Reihe hat elf Stücke, dies ist die Wurzel (Details in der Scoping-Notiz `lp-planung/PLAN.md` des Portfolio-Ordners):
 
 ```
-Tableau-Simplex (Wurzel: Ecken, Basis, Pivot, Zwei-Phasen-Start)                         [DIESES STÜCK]
+Tableau-Simplex (Wurzel: Ecken, Basis, Pivot, Zwei-Phasen-Methode)                       [DIESES STÜCK]
  ├─ Pivotregeln & Entartung  ─ Simplex im schlimmsten und im typischen Fall (Klee-Minty)  [gebaut]
  ├─ Revised Simplex ─ Präsolve, Skalierung & Numerik                                     [gebaut]
  ├─ Dualität & Sensitivität ─ Dualer Simplex & Neuoptimierung                            [gebaut]
@@ -29,7 +29,7 @@ Ergebnis in Kürze: **Der Simplex braucht auf diesen Instanzen wenige Pivots –
 
 ## Was die Demo zeigt
 
-1. **Vier Schritte** (Schritt-Slider): **Geometrie** (bei zwei Diensten: Zulässigkeitsmenge, Randgeraden, Ecken, Simplex-Pfad Pivot für Pivot in Orange, Phase 1 grau gepunktet durch unzulässige Basislösungen, Höhenlinie des Zielwerts; bei mehr Diensten die Basislösung als Balken) → **Tableau** (Slider über alle Tableaus: Tabelle mit dem Pivotelement in Orange, eintretende Spalte, Quotienten, austretende Variable) → **Zwei Phasen** (Zielwert je Tableau: Summe der künstlichen Variablen fällt auf 0, dann steigt der Zielwert) → **Aufwand** (Pivots, Phasen, Operationen, Schrittweite je Pivot, Selbstprüfung ohne fremden Löser).
+1. **Vier Schritte** (Schritt-Slider): **Geometrie** (bei zwei Diensten: zulässiger Bereich, Randgeraden, Ecken, Simplex-Pfad Pivot für Pivot in Orange, Phase 1 grau gepunktet durch unzulässige Basislösungen, Höhenlinie des Zielwerts; bei mehr Diensten die Basislösung als Balken) → **Tableau** (Slider über alle Tableaus: Tabelle mit dem Pivotelement in Orange, eintretende Spalte, Quotienten, austretende Variable) → **Zwei Phasen** (Zielwert je Tableau: Summe der künstlichen Variablen fällt auf 0, dann steigt der Zielwert) → **Aufwand** (Pivots, Phasen, Operationen, Schrittweite je Pivot, Selbstprüfung ohne fremden Löser).
 2. **Kennzahlen:** Pivots, Pivots je Ressource, Zielwert, Operationen.
 3. **🔬 Auf Abruf:** Pivotkurve über die Größe (30 Instanzen je Größe, Median und Band), Sweeps über m / n / Dichte / Instanztyp für Pivots, Pivots je Ressource, Phase-1-Anteil, Gleichstände und Operationen je Pivot (5 feste Instanzen).
 
@@ -53,7 +53,7 @@ Presets (10): Standardfall (Lehrbuchbeispiel), Zwei Pivots von Hand, Entartete E
 ## Modell und Verfahren
 
 - **Instanz** (`tsx_scenario.py`): Auslastungsplanung als LP `max c·x`, `A x (≤|≥|=) b`, `x ≥ 0`. Lehrbuchbeispiel und drei Fixtures (entartet, unzulässig, unbeschränkt) fest, drei Zufallstypen regelbar: *Zufall* (nichtnegative Verbrauchskoeffizienten, alle Bedingungen ≤, Gesamtkapazität dicht, damit alles beschränkt bleibt), *Mischung* (aus einem zulässigen Punkt gebaut, Mindest- und Gleichungsbedingungen, höchstens n/2 Gleichungen) und *Zufall mit Gleichständen* (Ressourcen, die Summen anderer Ressourcen sind).
-- **Simplex** (`tsx_algorithm.py`): Standardform mit Schlupf-, Überschuss- und künstlichen Variablen (Zeilen mit negativem b werden mit −1 multipliziert), dichtes Tableau mit Zielzeile r = z − c, Dantzig-Regel (kleinstes r, Gleichstand: kleinster Index), Quotiententest mit Toleranz (Gleichstand: kleinster Index der Basisvariable), Zwei-Phasen-Start mit Herausdrehen künstlicher Variablen aus der Basis und Erkennung redundanter Zeilen, Schattenpreise aus der Zielzeile, Bland-Regel als Notbremse gegen Zyklen.
+- **Simplex** (`tsx_algorithm.py`): Standardform mit Schlupf-, Überschuss- und künstlichen Variablen (Zeilen mit negativem b werden mit −1 multipliziert), dichtes Tableau mit Zielzeile r = z − c, Dantzig-Regel (kleinstes r, Gleichstand: kleinster Index), Quotiententest mit Toleranz (Gleichstand: kleinster Index der Basisvariable), Zwei-Phasen-Methode mit Herausdrehen künstlicher Variablen aus der Basis und Erkennung redundanter Zeilen, Schattenpreise aus der Zielzeile, Bland-Regel als Notbremse gegen Zyklen.
 - **Ecken** (`vertices_2d`): bei zwei Diensten alle Schnittpunkte der Randgeraden, geprüft gegen alle Bedingungen; jede Basislösung des Simplex ist Ecke (Test).
 - **Aufwand:** Gleitkomma-Operationen des dichten Modells: ein Pivot kostet (Spalten + 1) + 2 · m · (Spalten + 1), gezählt statt gemessen. Ein Näherungsmaß, keine Laufzeit.
 - **Selbstprüfung:** die App prüft ihr Ergebnis ohne fremden Löser (Primal- und Dual-Zulässigkeit, Lücke c·x − b·y).

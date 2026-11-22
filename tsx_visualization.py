@@ -1,4 +1,4 @@
-"""Plotly-Abbildungen: Zulässigkeitsmenge mit Simplex-Pfad (zwei Dienste), Basislösung, Zielwert je Pivot, Tableau-Tabelle, Pivotkurven und Sweeps.
+"""Plotly-Abbildungen: zulässiger Bereich mit Simplex-Pfad (zwei Dienste), Basislösung, Zielwert je Pivot, Tableau-Tabelle, Pivotkurven und Sweeps.
 Die Geometrie hat feste Achsenbereiche aus der Instanz (ohne scaleanchor, damit nichts einfriert); Achsen sind gesperrt (fixedrange), damit Touch-Geräte beim Scrollen nicht zoomen."""
 
 import numpy as np
@@ -72,7 +72,7 @@ def path_points(inst, res):
 
 
 def build_geometry(inst, res, vertices, k):
-    """Zwei Dienste: Zulässigkeitsmenge, Randgeraden, Ecken, Pfad bis Pivot k, Höhenlinie der Zielfunktion durch die aktuelle Basislösung."""
+    """Zwei Dienste: zulässiger Bereich, Randgeraden, Ecken, Pfad bis Pivot k, Höhenlinie der Zielfunktion durch die aktuelle Basislösung."""
     A, b, c = inst.arrays()
     X, Y = plot_box(inst, vertices, res.status)
     poly = [(0.0, 0.0), (X, 0.0), (X, Y), (0.0, Y)]
