@@ -333,8 +333,9 @@ entspricht dann einer **Ecke** des Polyeders $\{x \ge 0 : A x \le b\}$.
 
 **Aufwand.** Ein Pivot des dichten Tableaus mit $m$ Zeilen und $N$ Spalten kostet $(N + 1) + 2 m (N + 1)$ Gleitkomma-Operationen (Zeile normieren, $m$ Zeilen inklusive Zielzeile eliminieren); gezählt wird dieses Modell, keine Laufzeit.
 
-**Literatur.** Dantzig, G. B. (1951). *Maximization of a linear function of variables subject to linear inequalities.* In T. C. Koopmans (Hrsg.), Activity Analysis of Production and Allocation, 339-347. Wiley. Klee, V., & Minty, G. J. (1972). *How good is the simplex algorithm?*
-In O. Shisha (Hrsg.), Inequalities III, 159-175. Academic Press (Ausblick: exponentieller schlimmster Fall, Folgestück).
+**Literatur.** Dantzig, G. B. (1951). *Maximization of a linear function of variables subject to linear inequalities.* In T. C. Koopmans (Hrsg.), Activity Analysis of Production and Allocation, 339-347. Wiley.
+Dass der Simplex mit Dantzigs Pivotregel im schlimmsten Fall exponentiell lange braucht, haben Klee und Minty gezeigt (Ausblick, Folgestück): Klee, V., & Minty, G. J. (1972). *How good is the simplex algorithm?* In O. Shisha (Hrsg.), Inequalities III, 159-175. Academic Press
+(zitiert nach J. Fearnley und R. Savani, *The Complexity of the Simplex Method*, [arXiv 1404.0605](https://arxiv.org/abs/1404.0605)).
 
 Implementiert in `tsx_algorithm.py` (Standardform, Zwei-Phasen-Methode, Prüfgrößen), `tsx_scenario.py` (Instanzen), `tsx_evaluation.py` (Kennzahlen, Sweeps, Pivotkurve).
         """

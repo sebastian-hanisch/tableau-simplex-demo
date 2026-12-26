@@ -71,7 +71,7 @@ Presets (10): Standardfall (Lehrbuchbeispiel), Zwei Pivots von Hand, Entartete E
 
 ## Verifikation
 
-- `tests/test_algorithm.py` (144 Tests): Optimum == HiGHS auf 720 erzeugten Instanzen, primal/dual zulässig, starke Dualität, komplementärer Schlupf; 300 kleine Zufalls-LPs mit gemischten Vorzeichen (alle drei Status gegen HiGHS); 200 konstruierte unzulässige und unbeschränkte Instanzen; Lehrbuchbeispiel mit allen drei Tableaus von Hand; jede Basislösung ist Ecke, der Zielwert fällt nie; Entartungs-Fixture (Gleichstand, Basisvariable null); Bland gleicher Optimalwert; Buchführung (Pivotzahl, Operationen, Phasen, Schnappschüsse mit Einheitsvektoren in der Basis); Sonderfälle (m = 1, c = 0, b = 0, doppelte Zeilen, negatives b).
+- `tests/test_algorithm.py` (14 Tests): Optimum == HiGHS auf 720 erzeugten Instanzen, primal/dual zulässig, starke Dualität, komplementärer Schlupf; 300 kleine Zufalls-LPs mit gemischten Vorzeichen (alle drei Status gegen HiGHS); 200 konstruierte unzulässige und unbeschränkte Instanzen; Lehrbuchbeispiel mit allen drei Tableaus von Hand; jede Basislösung ist Ecke, der Zielwert fällt nie; Entartungs-Fixture (Gleichstand, Basisvariable null); Bland gleicher Optimalwert; Buchführung (Pivotzahl, Operationen, Phasen, Schnappschüsse mit Einheitsvektoren in der Basis); Sonderfälle (m = 1, c = 0, b = 0, doppelte Zeilen, negatives b).
 - `tests/test_scenario.py`, `test_evaluation.py`, `test_presets.py` (Bänder + jede Zahl der Hilfetexte), `test_claims.py` (jede Zahl aus README und App über die echten `ev.*`-Funktionen), `test_app.py` (Streamlit-AppTest: Voreinstellung, jedes Preset, jeder Schritt für jeden Instanztyp, jede Position beider Schritt-Regler, Randwerte, Würfel, Permalink-Grenzen, Instanzwechsel, Experimente und Sweeps auf Abruf, Footer).
 - Für die Prüfung genügt **pytest**; `scipy` dient nur als Gegenprobe (`requirements-dev.txt`), die App braucht nur numpy.
 
@@ -88,6 +88,6 @@ Tests: `pip install -r requirements-dev.txt` und `python -m pytest tests/ -W err
 ## Literatur
 
 - Dantzig, G. B. (1951). *Maximization of a linear function of variables subject to linear inequalities.* In T. C. Koopmans (Hrsg.), Activity Analysis of Production and Allocation, 339–347. Wiley.
-- Klee, V., & Minty, G. J. (1972). *How good is the simplex algorithm?* In O. Shisha (Hrsg.), Inequalities III, 159–175. Academic Press (nur als Ausblick, Folgestück).
+- Klee, V., & Minty, G. J. (1972). *How good is the simplex algorithm?* In O. Shisha (Hrsg.), Inequalities III, 159–175. Academic Press (exponentieller schlimmster Fall von Dantzigs Pivotregel, nur als Ausblick; zitiert nach Fearnley, J., & Savani, R., *The Complexity of the Simplex Method*, [arXiv 1404.0605](https://arxiv.org/abs/1404.0605)).
 
 Diese Demo ist Teil des Portfolios von [Sebastian Hanisch](https://sebastianhanisch.net) – Operations Research und Machine Learning ([Über mich](https://sebastianhanisch.net/ueber-mich.html)). Mehr zur Reihe: [Lineare Programmierung: vom Tableau zum Crossover](https://sebastianhanisch.net/konzepte-lineare-programmierung.html).
